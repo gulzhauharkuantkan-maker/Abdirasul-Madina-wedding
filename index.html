@@ -758,9 +758,9 @@
     <input type="range" class="music-vol" id="musicVolume" min="0" max="1" step="0.05" value="0.7" aria-label="Дыбыс деңгейі" />
     <label class="music-upload-lbl" for="musicFile">MP3 жүктеу</label>
     <input type="file" id="musicFile" accept="audio/mpeg,audio/mp3,audio/*" hidden />
-    <div class="music-status" id="musicStatus">«Махаббат жыры» — MP3 жүктеңіз немесе music.mp3 қойыңыз</div>
+    <div class="music-status" id="musicStatus">«Махаббат жыры» — MP3 жүктеңіз немесе music.mp3.mpeg қойыңыз</div>
     <audio id="bgAudio" preload="metadata">
-      <source src="./music.mp3" type="audio/mpeg" />
+      <source src="./music.mp3.mpeg" type="audio/mpeg" />
     </audio>
   </div>
 
@@ -891,7 +891,7 @@
         musicStatus.textContent = '«Махаббат жыры» ойнап тұр';
         syncMusicUI();
       } catch {
-        musicStatus.textContent = 'Файл табылмады: music.mp3 қойыңыз немесе MP3 жүктеңіз';
+        musicStatus.textContent = 'Файл табылмады: music.mp3.mpeg қойыңыз немесе MP3 жүктеңіз';
         syncMusicUI();
       }
     });
@@ -919,7 +919,7 @@
     audio.addEventListener('pause', syncMusicUI);
     audio.addEventListener('error', () => {
       syncMusicUI();
-      musicStatus.textContent = 'music.mp3 табылмады — «MP3 жүктеу» арқылы қосыңыз';
+      musicStatus.textContent = 'music.mp3.mpeg табылмады — «MP3 жүктеу» арқылы қосыңыз';
     });
 
     // 5. Firebase RSVP + Admin Dashboard
