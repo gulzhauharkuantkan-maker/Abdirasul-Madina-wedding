@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Әбдірасул &amp; Мадина — Үйлену тойына шақыру</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #fbf8f2;
+      --pearl: #f5efe4;
+      --gold: #c6a152;
+      --gold-light: #e5cb8b;
+      --gold-dark: #8c6822;
+      --ink: #3d2d1d;
+      --ink-soft: #6f5840;
+      --glass: rgba(255, 252, 246, 0.78);
+      --border-gold: rgba(198, 161, 82, 0.35);
+      --shadow-soft: 0 18px 48px rgba(61, 45, 29, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, var(--ivory) 0%, var(--pearl) 50%, var(--ivory) 100%);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #fffdf9 0%, #f5ede0 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    .intro-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-box {
+      text-align: center;
+      max-width: 520px;
+      padding: 36px 24px;
+      position: relative;
+    }
+
+    .intro-oy {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 20px;
+      opacity: 0;
+      transform: scale(0.86);
+      animation: oyAppear 1.5s ease forwards;
+    }
+
+    .intro-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 7vw, 4.2rem);
+      color: var(--gold-dark);
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 1.2s ease 0.6s forwards;
+    }
+
+    .intro-sub {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    @keyframes oyAppear {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .oy-corner {
+      position: fixed;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.28;
+    }
+    .oy-tl { top: 8px; left: 8px; }
+    .oy-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .oy-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .oy-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section { padding: 72px 0; }
+
+    .hero {
+      min-height: 94vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      padding: 64px 20px;
+      background:
+        linear-gradient(180deg, rgba(251, 248, 242, 0.72) 0%, rgba(245, 239, 228, 0.84) 100%),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 52px 32px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+    }
+
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.1rem, 9vw, 5.4rem);
+      line-height: 1.1;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .gold-divider {
+      width: 180px;
+      height: 1px;
+      margin: 24px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3.2vw, 1.7rem);
+      font-style: italic;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #d7b66a 0%, #b58c38 100%);
+      color: #fffdf8;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 24px rgba(140, 104, 34, 0.24);
+    }
+
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(140, 104, 34, 0.34); }
+
+    .btn-outline {
+      background: rgba(255, 253, 248, 0.85);
+      color: var(--gold-dark);
+      box-shadow: none;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 40px 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+      text-align: center;
+      color: var(--gold-dark);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      max-width: 580px;
+      margin: 0 auto 32px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .info-item {
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid rgba(198, 161, 82, 0.25);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .info-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .date-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 8vw, 4.4rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.12em;
+      background: linear-gradient(135deg, #8c6822, #e5cb8b, #9e7628);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+    }
+
+    .calendar-wrap {
+      max-width: 520px;
+      margin: 0 auto 34px;
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 22px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calendar-month {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .cal-dow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding-bottom: 6px;
+    }
+
+    .cal-day {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      color: var(--ink);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .cal-day--wedding {
+      width: 52px;
+      height: 52px;
+      position: relative;
+    }
+
+    .heart-badge {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      transform-origin: center center;
+      animation: heartBeat 2s ease-in-out infinite;
+      position: relative;
+    }
+
+    .heart-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: var(--gold);
+      filter: drop-shadow(0 0 10px rgba(198, 161, 82, 0.65));
+    }
+
+    .heart-num {
+      position: relative;
+      z-index: 2;
+      color: #fffdf8;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1;
+      margin-top: -2px;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 8px var(--gold);
+      pointer-events: none;
+      animation: sparkleFloat 2.8s ease-in-out infinite;
+    }
+    .sparkle.s1 { top: -4px; left: 4px; animation-delay: 0s; }
+    .sparkle.s2 { top: 2px; right: -4px; animation-delay: 0.7s; }
+    .sparkle.s3 { bottom: 0; left: -5px; animation-delay: 1.4s; }
+    .sparkle.s4 { bottom: -3px; right: 2px; animation-delay: 2.1s; }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(0.98); }
+      75% { transform: scale(1.07); }
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { opacity: 0.2; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cd-box {
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px 8px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .rsvp-choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .choice-btn {
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: #fffdf9;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .choice-btn.is-active {
+      background: linear-gradient(135deg, #d7b66a, #b58c38);
+      color: #fffdf9;
+      border-color: transparent;
+    }
+
+    .rsvp-form {
+      max-width: 560px;
+      margin: 0 auto;
+      display: none;
+      gap: 14px;
+    }
+    .rsvp-form.is-open { display: grid; }
+
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(198, 161, 82, 0.45);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .status-msg {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--gold-dark);
+      min-height: 22px;
+    }
+
+    .map-frame-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 20px;
+      background: #efe7d8;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 340px;
+      border: 0;
+      display: block;
+    }
+
+    .outro {
+      text-align: center;
+      padding: 64px 20px 110px;
+    }
+
+    .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      color: var(--gold-dark);
+      margin-top: 12px;
+    }
+
+    .music-bar {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 900;
+      background: rgba(255, 252, 246, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 10px 14px;
+      box-shadow: 0 12px 32px rgba(61, 45, 29, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .music-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      background: linear-gradient(135deg, #d7b66a, #b58c38);
+      color: #fffdf9;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .music-vol { width: 76px; accent-color: var(--gold-dark); cursor: pointer; }
+
+    .music-upload-lbl {
+      font-size: 0.74rem;
+      color: var(--gold-dark);
+      border: 1px dashed var(--gold);
+      border-radius: 999px;
+      padding: 6px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .music-status {
+      width: 100%;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(34, 24, 14, 0.58);
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+    .admin-modal.is-open { display: grid; }
+
+    .admin-panel {
+      background: #fffdf9;
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 86vh;
+      overflow: auto;
+      padding: 24px;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .admin-stat {
+      background: var(--pearl);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border-bottom: 1px solid rgba(198, 161, 82, 0.25); padding: 9px 8px; text-align: left; }
+    th { color: var(--gold-dark); }
+
+    @media (max-width: 600px) {
+      .card, .hero-card { padding: 30px 18px; }
+      .countdown { gap: 8px; }
+      .admin-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-box">
+      <svg class="intro-oy" viewBox="0 0 120 120" fill="none" stroke="#c6a152" stroke-width="2.2">
+        <circle cx="60" cy="60" r="52" stroke-dasharray="6 6" />
+        <path d="M60 16 C76 32, 76 48, 60 60 C44 48, 44 32, 60 16 Z" />
+        <path d="M60 104 C76 88, 76 72, 60 60 C44 72, 44 88, 60 104 Z" />
+        <path d="M16 60 C32 44, 48 44, 60 60 C48 76, 32 76, 16 60 Z" />
+        <path d="M104 60 C88 44, 72 44, 60 60 C72 76, 88 76, 104 60 Z" />
+        <circle cx="60" cy="60" r="9" fill="#e5cb8b" />
+      </svg>
+      <div class="intro-names">Әбдірасул &amp; Мадина</div>
+      <div class="intro-sub">23 • 01 • 2027 • Ақтау</div>
+    </div>
+  </div>
+
+  <svg class="oy-corner oy-tl" viewBox="0 0 100 100" fill="none" stroke="#c6a152" stroke-width="2">
+    <path d="M6 6 H68 C68 38 38 68 6 68 Z" />
+    <circle cx="24" cy="24" r="8" />
+  </svg>
+  <svg class="oy-corner oy-tr" viewBox="0 0 100 100" fill="none" stroke="#c6a152" stroke-width="2">
+    <path d="M6 6 H68 C68 38 38 68 6 68 Z" />
+    <circle cx="24" cy="24" r="8" />
+  </svg>
+  <svg class="oy-corner oy-bl" viewBox="0 0 100 100" fill="none" stroke="#c6a152" stroke-width="2">
+    <path d="M6 6 H68 C68 38 38 68 6 68 Z" />
+    <circle cx="24" cy="24" r="8" />
+  </svg>
+  <svg class="oy-corner oy-br" viewBox="0 0 100 100" fill="none" stroke="#c6a152" stroke-width="2">
+    <path d="M6 6 H68 C68 38 38 68 6 68 Z" />
+    <circle cx="24" cy="24" r="8" />
+  </svg>
+
+  <header class="hero">
+    <div class="hero-card">
+      <div class="kicker">Үйлену тойына шақыру</div>
+      <h1 class="hero-names">Әбдірасул &amp; Мадина</h1>
+      <div class="gold-divider"></div>
+      <p class="hero-quote">«Біз сіздерді өміріміздегі ең ерекше күннің куәсі болуға шақырамыз!»</p>
+      <a href="#rsvp" class="btn-gold">Қатысуды растау</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="info">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Құрметті қонақтар!</h2>
+          <p class="section-subtitle">
+            Сіздерді балаларымыздың үйлену тойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+          </p>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Жас жұбайлар</div>
+              <div class="info-value">ӘБДІРАСУЛ &amp; МАДИНА</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Той күні мен уақыты</div>
+              <div class="info-value">23 ҚАҢТАР 2027 ЖЫЛ • 12:00</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Той иелері</div>
+              <div class="info-value">Жақсылық – (Сәуле)<br />Наурыз – Айнұр</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Өтетін орны</div>
+              <div class="info-value">Ақтау қаласы<br />«Grand Aktau Hall»</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="date">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Той күні</h2>
+          <div class="date-big">23.01.2027</div>
+
+          <div class="calendar-wrap">
+            <div class="calendar-month">Қаңтар 2027</div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+
+          <div class="countdown" aria-live="polite">
+            <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-label">Күн</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-label">Сағат</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-label">Минут</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-label">Секунд</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Тойымызға келесіз бе?</h2>
+          <p class="section-subtitle">Жауабыңызды таңдап, мәліметтеріңізді қалдырыңыз.</p>
+
+          <div class="rsvp-choices">
+            <button type="button" class="choice-btn" data-choice="Келемін">❤️ ИӘ, ӘРИНЕ КЕЛЕМІН!</button>
+            <button type="button" class="choice-btn" data-choice="Келе алмаймын">🤍 ӨКІНІШКЕ ОРАЙ, КЕЛЕ АЛМАЙМЫН.</button>
+          </div>
+
+          <form class="rsvp-form" id="rsvpForm">
+            <div class="field">
+              <input type="text" id="guestName" placeholder="Аты-жөніңіз" required />
+            </div>
+            <div class="field">
+              <input type="number" id="guestCount" min="1" max="15" value="1" placeholder="Қатысатын адамдар саны" required />
+            </div>
+            <div class="field">
+              <textarea id="guestWish" rows="3" placeholder="Ақ тілегіңіз немесе хабарламаңыз"></textarea>
+            </div>
+            <button type="submit" class="btn-gold">ЖАУАБЫМДЫ ЖІБЕРУ</button>
+          </form>
+
+          <div class="status-msg" id="rsvpStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="container">
+        <div class="card" style="text-align: center;">
+          <h2 class="section-title">ТОЙ ӨТЕТІН ОРЫН</h2>
+          <p class="section-subtitle">Ақтау қаласы, «Grand Aktau Hall»</p>
+
+          <div class="map-frame-wrap">
+            <iframe
+              title="Grand Aktau Hall 2GIS картасы"
+              src="https://2gis.kz/aktau/geo/70000001083277310?inv_by=154bd05a833a42578f78cd2b143b040e&inv_ts=1798620669"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <a
+            href="https://2gis.kz/aktau/geo/70000001083277310?inv_by=154bd05a833a42578f78cd2b143b040e&inv_ts=1798620669"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold"
+          >
+            2GIS КАРТАСЫН АШУ
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="outro">
+    <div class="container">
+      <p class="hero-quote" style="margin-bottom: 10px;">
+        «Сіздердің қуанышымызға ортақ болып, ақ тілектеріңізбен келулеріңіз біз үшін үлкен бақыт!»
+      </p>
+      <div style="font-size: 0.9rem; color: var(--ink-soft);">Ізгі ниетпен,</div>
+      <div class="signature">Әбдірасул &amp; Мадина</div>
+      <div style="margin-top: 28px;">
+        <button type="button" id="openAdminBtn" class="btn-gold btn-outline" style="padding: 9px 18px; font-size: 0.72rem;">
+          Басқару (Admin)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="music-bar" role="region" aria-label="Әуен ойнатқышы">
+    <button type="button" class="music-btn" id="musicToggle">♫ ӘУЕНДІ ҚОСУ</button>
+    <input type="range" class="music-vol" id="musicVolume" min="0" max="1" step="0.05" value="0.7" aria-label="Дыбыс деңгейі" />
+    <label class="music-upload-lbl" for="musicFile">MP3 жүктеу</label>
+    <input type="file" id="musicFile" accept="audio/mpeg,audio/mp3,audio/*" hidden />
+    <div class="music-status" id="musicStatus">«Махаббат жыры» — MP3 жүктеңіз немесе music.mp3 қойыңыз</div>
+    <audio id="bgAudio" preload="metadata">
+      <source src="./music.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <div class="admin-modal" id="adminModal" aria-hidden="true">
+    <div class="admin-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--gold-dark);">Admin Dashboard</h3>
+        <button type="button" id="closeAdminBtn" class="choice-btn" style="padding:8px 14px;">Жабу</button>
+      </div>
+
+      <div id="adminAuthBox" style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="password" id="adminPassInput" placeholder="Құпия сөзді енгізіңіз" style="flex:1; min-width:200px; padding:11px 14px; border-radius:12px; border:1px solid var(--gold);" />
+        <button type="button" id="adminLoginBtn" class="btn-gold" style="padding:11px 20px;">Кіру</button>
+      </div>
+
+      <div id="adminDataBox" style="display:none;">
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="info-label">Келетін қонақтар</div><div class="info-value" id="statYes">0</div></div>
+          <div class="admin-stat"><div class="info-label">Келе алмайтындар</div><div class="info-value" id="statNo">0</div></div>
+          <div class="admin-stat"><div class="info-label">Жалпы адам саны</div><div class="info-value" id="statPeople">0</div></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Аты-жөні</th>
+                <th>Күйі</th>
+                <th>Саны</th>
+                <th>Тілегі</th>
+                <th>Уақыты</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    // 1. Ашылу анимациясын жасыру
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('introOverlay')?.classList.add('is-hidden');
+      }, 1700);
+    });
+
+    // 2. 2027 жылдың қаңтар күнтізбесі (2027-01-01 — жұма; Дс=0..Жс=6)
+    const calGrid = document.getElementById('calendarGrid');
+    const daysOfWeek = ['ДС', 'СС', 'СР', 'БС', 'ЖМ', 'СБ', 'ЖС'];
+    daysOfWeek.forEach((d) => {
+      const el = document.createElement('div');
+      el.className = 'cal-dow';
+      el.textContent = d;
+      calGrid.appendChild(el);
+    });
+
+    const leadingBlanks = 4; // Пн, Вт, Ср, Чт
+    for (let i = 0; i < leadingBlanks; i++) {
+      calGrid.appendChild(document.createElement('div'));
+    }
+
+    for (let day = 1; day <= 31; day++) {
+      const cell = document.createElement('div');
+      cell.className = 'cal-day' + (day === 23 ? ' cal-day--wedding' : '');
+
+      if (day === 23) {
+        cell.innerHTML = `
+          <span class="sparkle s1"></span>
+          <span class="sparkle s2"></span>
+          <span class="sparkle s3"></span>
+          <span class="sparkle s4"></span>
+          <div class="heart-badge" aria-label="23 қаңтар">
+            <svg class="heart-svg" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="heart-num">23</span>
+          </div>
+        `;
+      } else {
+        cell.textContent = String(day);
+      }
+      calGrid.appendChild(cell);
+    }
+
+    // 3. Кері санақ таймері (23.01.2027 12:00 +05:00)
+    const targetTime = new Date('2027-01-23T12:00:00+05:00').getTime();
+    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById('cdDays').textContent = pad(Math.floor(diff / 86400000));
+      document.getElementById('cdHours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById('cdMins').textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('cdSecs').textContent = pad(Math.floor((diff % 60000) / 1000));
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. Музыка ойнатқышы (жалған қосусыз, нақты күй)
+    const audio = document.getElementById('bgAudio');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicVolume = document.getElementById('musicVolume');
+    const musicFile = document.getElementById('musicFile');
+    const musicStatus = document.getElementById('musicStatus');
+    let objectUrl = null;
+
+    audio.volume = Number(musicVolume.value);
+
+    function syncMusicUI() {
+      const playing = !audio.paused && !audio.ended;
+      musicToggle.textContent = playing ? '❚❚ КІДІРТУ' : '♫ ӘУЕНДІ ҚОСУ';
+    }
+
+    musicToggle.addEventListener('click', async () => {
+      if (!audio.paused) {
+        audio.pause();
+        syncMusicUI();
+        return;
+      }
+      try {
+        await audio.play();
+        musicStatus.textContent = '«Махаббат жыры» ойнап тұр';
+        syncMusicUI();
+      } catch {
+        musicStatus.textContent = 'Файл табылмады: music.mp3 қойыңыз немесе MP3 жүктеңіз';
+        syncMusicUI();
+      }
+    });
+
+    musicVolume.addEventListener('input', () => {
+      audio.volume = Number(musicVolume.value);
+    });
+
+    musicFile.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = URL.createObjectURL(file);
+      audio.src = objectUrl;
+      audio.play().then(() => {
+        musicStatus.textContent = `Жүктелді: ${file.name}`;
+        syncMusicUI();
+      }).catch(() => {
+        musicStatus.textContent = 'Аудионы ойнату мүмкін болмады';
+        syncMusicUI();
+      });
+    });
+
+    audio.addEventListener('play', syncMusicUI);
+    audio.addEventListener('pause', syncMusicUI);
+    audio.addEventListener('error', () => {
+      syncMusicUI();
+      musicStatus.textContent = 'music.mp3 табылмады — «MP3 жүктеу» арқылы қосыңыз';
+    });
+
+    // 5. Firebase RSVP + Admin Dashboard
+    // Өз Firebase жобаңыздың деректерін қойыңыз (немесе бұлттық резерв үшін төмендегі бөлімді тексеріңіз)
+    const firebaseConfig = {
+      apiKey: 'YOUR_FIREBASE_API_KEY',
+      authDomain: 'YOUR_PROJECT.firebaseapp.com',
+      projectId: 'YOUR_PROJECT_ID',
+      storageBucket: 'YOUR_PROJECT.appspot.com',
+      messagingSenderId: '000000000000',
+      appId: '1:000000000000:web:000000000000'
+    };
+
+    let db = null;
+    let firebaseReady = false;
+    try {
+      if (!firebaseConfig.apiKey.startsWith('YOUR_')) {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        firebaseReady = true;
+      }
+    } catch {
+      firebaseReady = false;
+    }
+
+    let selectedChoice = '';
+    const choiceBtns = document.querySelectorAll('.choice-btn[data-choice]');
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpStatus = document.getElementById('rsvpStatus');
+
+    choiceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        choiceBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        selectedChoice = btn.dataset.choice;
+        rsvpForm.classList.add('is-open');
+      });
+    });
+
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const count = Math.max(1, Number(document.getElementById('guestCount').value || 1));
+      const wish = document.getElementById('guestWish').value.trim();
+
+      if (!selectedChoice || !name) {
+        rsvpStatus.textContent = 'Алдымен таңдау жасап, аты-жөніңізді енгізіңіз.';
+        return;
+      }
+
+      const payload = {
+        name,
+        attendance: selectedChoice,
+        count,
+        wish,
+        createdAtLabel: new Date().toLocaleString('kk-KZ')
+      };
+
+      if (!firebaseReady || !db) {
+        rsvpStatus.textContent = 'Firebase конфигурациясы бапталмаған: кодтағы firebaseConfig өрістерін толтырыңыз.';
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, 'rsvp_responses'), {
+          ...payload,
+          createdAt: serverTimestamp()
+        });
+        rsvpStatus.textContent = 'Рақмет! Жауабыңыз дерекқорға сәтті сақталды.';
+        rsvpForm.reset();
+        document.getElementById('guestCount').value = '1';
+      } catch {
+        rsvpStatus.textContent = 'Сақтау кезінде қате шықты. Интернетті немесе Firestore ережелерін тексеріңіз.';
+      }
+    });
+
+    // Админ панель (пароль: aktau2027)
+    const ADMIN_PASS = 'aktau2027';
+    const adminModal = document.getElementById('adminModal');
+    const adminAuthBox = document.getElementById('adminAuthBox');
+    const adminDataBox = document.getElementById('adminDataBox');
+    const adminPassInput = document.getElementById('adminPassInput');
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      adminModal.classList.add('is-open');
+      adminModal.setAttribute('aria-hidden', 'false');
+    });
+
+    document.getElementById('closeAdminBtn').addEventListener('click', () => {
+      adminModal.classList.remove('is-open');
+      adminModal.setAttribute('aria-hidden', 'true');
+    });
+
+    async function loadAdminResponses() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '<tr><td colspan="5">Жүктелуде...</td></tr>';
+
+      if (!firebaseReady || !db) {
+        tbody.innerHTML = '<tr><td colspan="5">Firebase бапталмаған.</td></tr>';
+        return;
+      }
+
+      try {
+        const q = query(collection(db, 'rsvp_responses'), orderBy('createdAt', 'desc'));
+        const snap = await getDocs(q);
+        let yesCount = 0;
+        let noCount = 0;
+        let totalPeople = 0;
+        const rows = [];
+
+        snap.forEach((doc) => {
+          const d = doc.data();
+          const c = Number(d.count || 0);
+          if (d.attendance === 'Келемін') {
+            yesCount += 1;
+            totalPeople += c;
+          } else {
+            noCount += 1;
+          }
+          const timeText = d.createdAt?.toDate
+            ? d.createdAt.toDate().toLocaleString('kk-KZ')
+            : (d.createdAtLabel || '—');
+          rows.push(`
+            <tr>
+              <td>${escapeHtml(d.name || '')}</td>
+              <td>${escapeHtml(d.attendance || '')}</td>
+              <td>${c}</td>
+              <td>${escapeHtml(d.wish || '')}</td>
+              <td>${escapeHtml(timeText)}</td>
+            </tr>
+          `);
+        });
+
+        document.getElementById('statYes').textContent = String(yesCount);
+        document.getElementById('statNo').textContent = String(noCount);
+        document.getElementById('statPeople').textContent = String(totalPeople);
+        tbody.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="5">Әзірге жауап жоқ.</td></tr>';
+      } catch {
+        tbody.innerHTML = '<tr><td colspan="5">Деректерді оқу мүмкін болмады.</td></tr>';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    document.getElementById('adminLoginBtn').addEventListener('click', async () => {
+      if (adminPassInput.value !== ADMIN_PASS) {
+        alert('Құпия сөз қате.');
+        return;
+      }
+      adminAuthBox.style.display = 'none';
+      adminDataBox.style.display = 'block';
+      await loadAdminResponses();
+    });
+  </script>
+</body>
+</html>
